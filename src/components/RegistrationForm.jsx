@@ -112,10 +112,10 @@ function RegistrationForm() {
       if (!formData.email.trim()) {
         newErrors.email = "Email is required.";
       } else if (
-        !/^[^\s@]+@[^\s@]+\.(edu|ac\.lk)$/.test(formData.email)
+        !/^[^\s@]+@gmail\.com$/.test(formData.email)
       ) {
         newErrors.email =
-          "Email must belong to a university domain.";
+          "Email must belong to gmail.com.";
       }
 
       /* Password */
@@ -126,12 +126,13 @@ function RegistrationForm() {
           "Password is required.";
 
       } else if (
+        formData.password.length == 8||
         !/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/
           .test(formData.password)
       ) {
 
         newErrors.password =
-          "Password must contain uppercase, lowercase, number and special character.";
+          "Password must contain uppercase, lowercase, number, below eight letters and special character.";
 
       }
 
@@ -192,10 +193,10 @@ function RegistrationForm() {
           today.getFullYear() -
           dob.getFullYear();
 
-        if (age < 16) {
+        if (age <= 21) {
 
           newErrors.dateOfBirth =
-            "Student must be older than 16 years.";
+            "Student must be older than or equal to 16 years.";
 
         }
       }
@@ -211,10 +212,10 @@ function RegistrationForm() {
 
       /* Comments */
 
-      if (formData.comments.length > 200) {
+      if (formData.comments.length > 20) {
 
         newErrors.comments =
-          "Comments cannot exceed 200 characters.";
+          "Comments cannot exceed 20 characters.";
 
       }
 
@@ -232,9 +233,7 @@ function RegistrationForm() {
       if (formData.studentImage) {
 
         const allowedTypes = [
-          "image/jpeg",
-          "image/jpg",
-          "image/png"
+          "image/jpg", 
         ];
 
         if (
@@ -244,7 +243,7 @@ function RegistrationForm() {
         ) {
 
           newErrors.studentImage =
-            "Only JPG and PNG images are allowed.";
+            "Only JPG images are allowed.";
 
         }
 

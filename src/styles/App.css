@@ -9,13 +9,13 @@ body {
   padding: 0;
   width: 100%;
   min-height: 100vh;
-  background: #f4f6f9;
+  background: #bc7fa87b;
   font-family: Arial, sans-serif;
 }
 
 .header {
   width: 100%;
-  background: #1e3a8a;
+  background: #16929b;
   color: white;
   text-align: center;
   padding: 40px 20px;
@@ -27,7 +27,7 @@ body {
 
 .footer {
   width: 100%;
-  background: #1e3a8a;
+  background: #5a117c;
   color: white;
   text-align: center;
   padding: 20px;
